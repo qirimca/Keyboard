@@ -234,6 +234,26 @@ public extension KeyboardContext {
     var keyboardAppearance: UIKeyboardAppearance {
         textDocumentProxy.keyboardAppearance ?? .default
     }
+
+    /// Whether the keyboard must show its own key for switching keyboards (Globe).
+    ///
+    /// The system flag ``needsInputModeSwitchKey`` decides. The only addition is an
+    /// iPhone-only app running on iPad, which has no system bar with a Globe button,
+    /// so a missing key there would leave the user with no way to switch keyboards.
+    var shouldShowInputModeSwitchKey: Bool {
+        needsInputModeSwitchKey || Self.isPhoneAppOnPad(
+            deviceModel: UIDevice.current.model,
+            idioms: [UIDevice.current.userInterfaceIdiom, traitCollection.userInterfaceIdiom]
+        )
+    }
+
+    /// Whether iPad hardware reports an iPhone interface, as it can for iPhone-only apps.
+    static func isPhoneAppOnPad(
+        deviceModel: String,
+        idioms: [UIUserInterfaceIdiom]
+    ) -> Bool {
+        deviceModel.hasPrefix("iPad") && idioms.contains(.phone)
+    }
 }
 #endif
 

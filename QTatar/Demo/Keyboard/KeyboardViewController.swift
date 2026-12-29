@@ -509,7 +509,9 @@ class KeyboardViewController: KeyboardInputViewController, UIGestureRecognizerDe
         state.feedbackConfiguration.isHapticFeedbackEnabled = false
         state.feedbackConfiguration.isAudioFeedbackEnabled = false
         #else
-        state.feedbackConfiguration.isHapticFeedbackEnabled = true
+        // `isHapticFeedbackEnabled = true` only restores the default `.minimal` configuration, which has no
+        // feedback for key presses, so the configuration must be set explicitly. Needs Full Access and an iPhone.
+        state.feedbackConfiguration.haptic = .keyPress
         #endif
 
         /// Observe shift / keyboard case changes to immediately synchronize autocomplete word casing in memory.

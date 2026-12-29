@@ -197,7 +197,8 @@ struct QARunnerV24 {
                 && ipadPro13L.totalKeyboardHeight == 378.0 && ipadPro13LNo.totalKeyboardHeight == 378.0,
             "iPad Docked tiers keep invariant totalKeyboardHeight across hasToolbar true/false: Mini (258/338 pt), 10.5\" Air 3 & 11\" A16 (258/343 pt), 12.9\"/13\" Pro (296/378 pt)"
         )
-        check(layoutText.contains("let shouldIncludeGlobe = context.isKeyboardFloating || context.needsInputModeSwitchKey") && layoutText.contains(".percentage(0.12825)") && layoutText.contains(".percentage(0.2565)"), "DemoLayoutProvider always includes .nextKeyboard (key.globe) in iPad Floating mode with 0.12825/0.12825/0.487/0.2565 (0 px overflow)")
+        check(layoutText.components(separatedBy: "let shouldIncludeGlobe = context.shouldShowInputModeSwitchKey").count == 3, "DemoLayoutProvider shows .nextKeyboard (key.globe) by the system flag, not by width, so iPhone-only apps on iPad keep a Globe key")
+        check(kvcText.contains("state.feedbackConfiguration.haptic = .keyPress"), "KeyboardViewController sets a haptic configuration that is felt on key presses")
 
         // -----------------------------------------------------------------
         // 6. STRICT EXTENSION SCRIPT BINDING, OS-VERSION SYSTEM KEYS & SENTENCE POSITION CONTEXT
