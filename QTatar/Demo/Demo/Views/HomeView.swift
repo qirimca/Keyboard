@@ -5932,6 +5932,8 @@ private extension HomeView {
         let stageProgress: Double = isMaxed
             ? 1.0
             : min(max(Double(currentValue - prevThreshold) / Double(stageSpan), 0.0), 1.0)
+        let minimumProgress: Double = currentValue > 0 ? 0.08 : 0.04
+        let barFraction = CGFloat(min(max(stageProgress, minimumProgress), 1.0))
         let hasUnlockedAny = completedLevels > 0
         let accentColor = hasUnlockedAny ? appleGreen : brandBlue
         let levelBadgeText = String(format: localizedInterfaceString("stats.ach.levelBadge"), displayLevel, totalLevels)
@@ -5969,7 +5971,7 @@ private extension HomeView {
                     Capsule().fill(Color.primary.opacity(0.08))
                     Capsule()
                         .fill(accentColor)
-                        .frame(width: max(geo.size.width * CGFloat(min(max(stageProgress, currentValue > 0 ? 0.08 : 0.04), 1.0)), 4))
+                        .frame(width: max(geo.size.width * barFraction, 4))
                 }
             }
             .frame(height: 4)
@@ -5978,20 +5980,7 @@ private extension HomeView {
                 ForEach(Array(milestoneLabels.enumerated()), id: \.offset) { idx, label in
                     let isDone = idx < completedLevels
                     let isCurrent = idx == activeIndex && !isMaxed
-                    Text(isDone ? "✓\(label)" : label)
-                        .font(.system(size: 9.5, weight: (isDone || isCurrent) ? .bold : .medium, design: .rounded))
-                        .foregroundStyle(isDone ? appleGreen : (isCurrent ? brandBlue : secondaryInk))
-                        .lineLimit(1)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 2.5)
-                        .background(
-                            RoundedRectangle(cornerRadius: 4, style: .continuous)
-                                .fill(isDone ? appleGreen.opacity(0.14) : (isCurrent ? brandBlue.opacity(0.13) : Color.primary.opacity(0.05)))
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 4, style: .continuous)
-                                .strokeBorder(isCurrent ? brandBlue.opacity(0.45) : Color.clear, lineWidth: 0.8)
-                        )
+                    achievementLevelChip(label: label, isDone: isDone, isCurrent: isCurrent)
                 }
             }
         }
@@ -6006,6 +5995,28 @@ private extension HomeView {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .strokeBorder(hasUnlockedAny ? appleGreen.opacity(0.42) : Color.clear, lineWidth: 1)
         )
+    }
+
+    /// Kept apart from the achievement card: as one expression it is too slow to type-check in Xcode 26.
+    private func achievementLevelChip(label: String, isDone: Bool, isCurrent: Bool) -> some View {
+        let textColor: Color = isDone ? appleGreen : (isCurrent ? brandBlue : secondaryInk)
+        let fillColor: Color = isDone ? appleGreen.opacity(0.14) : (isCurrent ? brandBlue.opacity(0.13) : Color.primary.opacity(0.05))
+        let borderColor: Color = isCurrent ? brandBlue.opacity(0.45) : Color.clear
+        let weight: Font.Weight = (isDone || isCurrent) ? .bold : .medium
+        return Text(isDone ? "✓\(label)" : label)
+            .font(.system(size: 9.5, weight: weight, design: .rounded))
+            .foregroundStyle(textColor)
+            .lineLimit(1)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 2.5)
+            .background(
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .fill(fillColor)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .strokeBorder(borderColor, lineWidth: 0.8)
+            )
     }
 
     var isRtl: Bool {
