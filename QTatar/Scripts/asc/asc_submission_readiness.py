@@ -17,7 +17,7 @@ rd = g(f"/appStoreVersions/{VER}/appStoreReviewDetail")
 d = rd.get("data")
 print("REVIEW_DETAIL", None if not d else {k: (str(val)[:60] if val else val) for k, val in d["attributes"].items()})
 if "--fill-review" in sys.argv:
-    notes = open("/Users/love/Documents/Documents - MacBook Air - Віта/GitHub/Keyboard/AppStoreMetadata/en-US/review_notes.txt", encoding="utf-8").read().strip()
+    notes = open(os.path.join(here, "../../../AppStoreMetadata/en-US/review_notes.txt"), encoding="utf-8").read().strip()
     attrs = {"contactFirstName": "El'dar", "contactLastName": "Osman", "contactEmail": "e@qirimca.org",
              "contactPhone": "+380505708576", "demoAccountRequired": False, "notes": notes}
     if d:

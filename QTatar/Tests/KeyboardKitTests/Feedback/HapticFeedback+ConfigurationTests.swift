@@ -41,6 +41,25 @@ class HapticFeedback_ConfigurationTests: XCTestCase {
         XCTAssertEqual(config.repeat, .none)
     }
 
+    func testKeyPressConfigurationGivesOneTapPerKeyPress() {
+        let config = HapticFeedback.Configuration.keyPress
+        XCTAssertEqual(config.press, .lightImpact)
+        XCTAssertEqual(config.release, .none)
+        XCTAssertEqual(config.doubleTap, .none)
+        XCTAssertEqual(config.longPress, .none)
+        XCTAssertEqual(config.longPressOnSpace, .mediumImpact)
+        XCTAssertEqual(config.repeat, .selectionChanged)
+    }
+
+    func testEnablingFeedbackKeepsMinimalConfigurationSilentOnKeyPress() {
+        let feedback = FeedbackConfiguration()
+        feedback.isHapticFeedbackEnabled = true
+        XCTAssertEqual(feedback.haptic.press, .none)
+        feedback.haptic = .keyPress
+        XCTAssertTrue(feedback.isHapticFeedbackEnabled)
+        XCTAssertEqual(feedback.haptic.press, .lightImpact)
+    }
+
     func testMinimalConfigurationUsesMinimalFeedback() {
         let config = HapticFeedback.Configuration.minimal
         XCTAssertEqual(config.press, .none)

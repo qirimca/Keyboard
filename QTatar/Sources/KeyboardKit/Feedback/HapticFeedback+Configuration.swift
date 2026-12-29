@@ -107,6 +107,19 @@ public extension HapticFeedback.Configuration {
         repeat: .none
     )
     
+    /// This configuration gives one light tap for each key press.
+    ///
+    /// Unlike ``minimal``, it is felt while typing. Release and double tap
+    /// stay silent, so that one key press never gives two taps.
+    static let keyPress = HapticFeedback.Configuration(
+        press: .lightImpact,
+        release: .none,
+        doubleTap: .none,
+        longPress: .none,
+        longPressOnSpace: .mediumImpact,
+        repeat: .selectionChanged
+    )
+
     /// This configuration only enables long press on space.
     static let minimal = HapticFeedback.Configuration(
         press: .none,

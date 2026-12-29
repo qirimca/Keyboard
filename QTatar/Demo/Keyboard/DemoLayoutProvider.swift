@@ -84,11 +84,9 @@ final class CrimeanTatarIPhoneKeyboardLayoutProvider: iPhoneKeyboardLayoutProvid
         if let action = keyboardSwitchActionForBottomRow(for: context) {
             result.append(action)
         }
-        // On iPad Floating, the iPadOS floating container bezel already renders a system Globe button at the bottom-left,
-        // matching the native iPad Floating layout (123, Space, Return).
-        let shouldIncludeGlobe = (context.deviceType == .pad && context.isKeyboardFloating)
-            ? false
-            : context.needsInputModeSwitchKey
+        // A compact width on iPad is not always the floating platter with its own system Globe button: an iPhone-only
+        // app running on iPad is just as narrow and has no such button. Let the system flag decide, never the width.
+        let shouldIncludeGlobe = context.shouldShowInputModeSwitchKey
         let canShowPhoneEmoji = context.deviceType == .phone && !context.isKeyboardFloating && SystemKeyboardSettings.isEmojiKeyboardEnabled
 
         #if os(iOS) || os(tvOS) || os(visionOS)
@@ -182,9 +180,7 @@ final class CrimeanTatarIPhoneKeyboardLayoutProvider: iPhoneKeyboardLayoutProvid
             if type == .emojis {
                 return .percentage(context.isKeyboardFloating ? 0.125 : (isPortrait ? 0.12575 : 0.09435))
             }
-            let shouldIncludeGlobe = (context.deviceType == .pad && context.isKeyboardFloating)
-                ? false
-                : context.needsInputModeSwitchKey
+            let shouldIncludeGlobe = context.shouldShowInputModeSwitchKey
             let canShowPhoneEmoji = context.deviceType == .phone && !context.isKeyboardFloating && SystemKeyboardSettings.isEmojiKeyboardEnabled
             #if os(iOS) || os(tvOS) || os(visionOS)
             let effectiveType = DemoStyleProvider.effectiveProxyKeyboardType(for: context)

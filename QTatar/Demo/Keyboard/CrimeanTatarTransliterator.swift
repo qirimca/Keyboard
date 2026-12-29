@@ -72,8 +72,10 @@ struct CrimeanTatarTransliterator {
         let fallbackURL = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
             .appendingPathComponent("TransliterationRules.json")
-        guard let url = bundle.url(forResource: "TransliterationRules", withExtension: "json") ?? fallbackURL as URL?,
-              let data = try? Data(contentsOf: url),
+        // In the Swift package the resource is a symlink that breaks once copied, so read the source file then.
+        let bundledData = bundle.url(forResource: "TransliterationRules", withExtension: "json")
+            .flatMap { try? Data(contentsOf: $0) }
+        guard let data = bundledData ?? (try? Data(contentsOf: fallbackURL)),
               let dataset = try? JSONDecoder().decode(Dataset.self, from: data),
               let runRegex = try? NSRegularExpression(pattern: "[" + dataset.lettersCyrl + "]+") else {
             assertionFailure("Missing bundled transliteration rules")

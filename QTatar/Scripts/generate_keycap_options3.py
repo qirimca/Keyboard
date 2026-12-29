@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Round 3 (owner: Liquid Glass look, no hard lines): heavily blurred soft backdrop, frosted keyboard layer, and a glass key
 (blurred+lightened refraction of what is behind it, soft specular rim, no shadow). Same key proportions as round 2 (1.15:1, radius 0.155*h)."""
-import os, math, importlib.util
+import os, math, tempfile, importlib.util
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 here = os.path.dirname(os.path.abspath(__file__))
 def load(n):
@@ -44,4 +44,4 @@ if __name__ == "__main__":
             im = glass_icon(dark, kind); im.save(os.path.join(OUT, f"{kind}_{'dark' if dark else 'light'}.png"))
             m = Image.new("L", (1320, 1320), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, 1319, 1319], radius=295, fill=255); m = m.resize((320, 320), Image.LANCZOS)
             sheet.paste(im.resize((320, 320), Image.LANCZOS), (10 + col * 330, 10 + row * 330), m)
-    p = "/Users/love/.gemini/antigravity/brain/6fb577f9-f37c-44ef-895b-88b40d9c7eb3/icon_keycap_options3.jpg"; sheet.save(p, quality=90); print("OK", p)
+    p = os.path.join(tempfile.gettempdir(), "icon_keycap_options3.jpg"); sheet.save(p, quality=90); print("OK", p)

@@ -59,6 +59,22 @@ class KeyboardContextTests: XCTestCase {
     #endif
 
 
+    #if os(iOS)
+    func testInputModeSwitchKeyFollowsSystemFlagAlsoInCompactPadWidth() {
+        context.deviceType = .pad
+        context.isKeyboardFloating = true
+        context.needsInputModeSwitchKey = true
+        XCTAssertTrue(context.shouldShowInputModeSwitchKey)
+    }
+
+    func testPhoneAppOnPadIsDetectedFromHardwareAndIdiom() {
+        XCTAssertTrue(KeyboardContext.isPhoneAppOnPad(deviceModel: "iPad", idioms: [.phone, .pad]))
+        XCTAssertTrue(KeyboardContext.isPhoneAppOnPad(deviceModel: "iPad", idioms: [.pad, .phone]))
+        XCTAssertFalse(KeyboardContext.isPhoneAppOnPad(deviceModel: "iPad", idioms: [.pad, .unspecified]))
+        XCTAssertFalse(KeyboardContext.isPhoneAppOnPad(deviceModel: "iPhone", idioms: [.phone, .phone]))
+    }
+    #endif
+
     func testInitializerSetsDefaultValues() {
         XCTAssertEqual(context.deviceType, .current)
         XCTAssertFalse(context.hasDictationKey)

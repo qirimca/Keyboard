@@ -415,11 +415,10 @@ final class SuggestionsDataBaseManager {
             .deletingLastPathComponent()
             .deletingLastPathComponent()
             .appendingPathComponent("Keyboard/qırım_tatar.db")
-        let resolvedURL = Bundle.main.url(forResource: "qırım_tatar", withExtension: "db")
-            ?? (plugInsURL.flatMap { FileManager.default.fileExists(atPath: $0.path) ? $0 : nil })
-            ?? (FileManager.default.fileExists(atPath: siblingURL.path) ? siblingURL : nil)
-            ?? (FileManager.default.fileExists(atPath: directSiblingDB.path) ? directSiblingDB : nil)
-            ?? (FileManager.default.fileExists(atPath: testRelativeDB.path) ? testRelativeDB : nil)
+        // Kept as separate steps: one long `??` chain is too slow to type-check in the CI version of Xcode.
+        let bundledURL: URL? = Bundle.main.url(forResource: "qırım_tatar", withExtension: "db")
+        let fallbackURLs: [URL] = [plugInsURL, siblingURL, directSiblingDB, testRelativeDB].compactMap { $0 }
+        let resolvedURL: URL? = bundledURL ?? fallbackURLs.first { FileManager.default.fileExists(atPath: $0.path) }
         guard let dbURL = resolvedURL else {
             debugPrint("Cant open DB")
             return

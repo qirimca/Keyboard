@@ -21,7 +21,7 @@ jobs:
         run: bash scripts/check_private_api_strings.sh QTatar
 
   test-and-build:
-    name: Swift Package Tests & Simulator Build
+    name: Swift Package Tests
     runs-on: macos-15
     steps:
       - name: Checkout repository
@@ -45,6 +45,15 @@ jobs:
 
       - name: Run Transliteration & Autocomplete Swift Package Tests
         run: swift test --package-path QTatar/Demo/Tests/Transliteration --scratch-path /tmp/qtatar-spm-build
+
+  ios-build:
+    name: iOS Simulator Build
+    runs-on: macos-15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Build QTatar App & Keyboard Extension for iOS Simulator
         run: |

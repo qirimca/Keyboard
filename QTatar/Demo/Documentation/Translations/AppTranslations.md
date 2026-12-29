@@ -12,24 +12,24 @@
   - Keeping translations within the listed `Max Chars` budget guarantees **zero ellipsis truncation (`...`)** across all devices.
   - Format placeholders (`%d`, `%@`) and their order MUST be preserved.
 - **Source & Export Files**:
-  - Generator Script: [export_localization_for_translator.py](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/scripts/export_localization_for_translator.py)
-  - Markdown Reference: [EDITOR_TRANSLATOR_EXPORT_V31.md](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/docs/localization/EDITOR_TRANSLATOR_EXPORT_V31.md)
-  - Spreadsheet CSV (UTF-8 BOM for Excel / Numbers / Google Sheets): [editor_translator_export_v31.csv](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/docs/localization/editor_translator_export_v31.csv)
-  - Tab-Separated TSV: [editor_translator_export_v31.tsv](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/docs/localization/editor_translator_export_v31.tsv)
+  - Generator Script: [export_localization_for_translator.py](../../../../scripts/export_localization_for_translator.py)
+  - Markdown Reference: [EDITOR_TRANSLATOR_EXPORT_V31.md](../../../../docs/localization/EDITOR_TRANSLATOR_EXPORT_V31.md)
+  - Spreadsheet CSV (UTF-8 BOM for Excel / Numbers / Google Sheets): [editor_translator_export_v31.csv](../../../../docs/localization/editor_translator_export_v31.csv)
+  - Tab-Separated TSV: [editor_translator_export_v31.tsv](../../../../docs/localization/editor_translator_export_v31.tsv)
 
 ### Summary Counts by Localization Module
 
 | Module / Resource File | Total Keys / Entries | Source Path |
 | :--- | :---: | :--- |
-| `Interface.strings` (Main App & Cards) | 110 | [Interface.strings](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/QTatar/Demo/Demo/Utilities/Localization/uk.lproj/Interface.strings) |
-| `Home.strings` (Support & Actions) | 14 | [Home.strings](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/QTatar/Demo/Demo/Utilities/Localization/uk.lproj/Home.strings) |
-| `Onboarding.strings` (4-Step Setup & Full Access) | 14 | [Onboarding.strings](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/QTatar/Demo/Demo/Utilities/Localization/uk.lproj/Onboarding.strings) |
-| `About.strings` (About & Related Initiatives) | 16 | [About.strings](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/QTatar/Demo/Demo/Utilities/Localization/uk.lproj/About.strings) |
-| `Settings.bundle/Root.strings` (iOS System Settings) | 13 | [Root.strings](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/QTatar/Demo/Demo/Settings.bundle/uk.lproj/Root.strings) |
-| `KeyboardKit/Localizable.strings` (Return & Mode Keys) | 17 | [Localizable.strings](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/QTatar/Sources/KeyboardKit/Resources/uk.lproj/Localizable.strings) |
-| `Inline Swift UI` (`HomeView.swift` & `SpaceBarLabel.swift`) | 13 | [HomeView.swift](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/QTatar/Demo/Demo/Views/HomeView.swift) / [SpaceBarLabel.swift](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/QTatar/Demo/Keyboard/SpaceBarLabel.swift) |
-| `DailyPhrases.strings` (`#1`–`#85` Proverbs, Quotes & Greetings) | 85 | [DailyPhrases.strings](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/QTatar/Demo/Demo/Utilities/Localization/uk.lproj/DailyPhrases.strings) |
-| `AppStoreMetadata` (v3.1 Storefront & Release Notes) | 6 | [LOCALIZATIONS_V31.md](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/docs/appstore/LOCALIZATIONS_V31.md) / [WHATS_NEW_V31.md](file:///Users/love/Documents/Documents%20-%20MacBook%20Air%20-%20%D0%92%D1%96%D1%82%D0%B0/GitHub/Keyboard/docs/appstore/WHATS_NEW_V31.md) |
+| `Interface.strings` (Main App & Cards) | 110 | [Interface.strings](../../../../QTatar/Demo/Demo/Utilities/Localization/uk.lproj/Interface.strings) |
+| `Home.strings` (Support & Actions) | 14 | [Home.strings](../../../../QTatar/Demo/Demo/Utilities/Localization/uk.lproj/Home.strings) |
+| `Onboarding.strings` (4-Step Setup & Full Access) | 14 | [Onboarding.strings](../../../../QTatar/Demo/Demo/Utilities/Localization/uk.lproj/Onboarding.strings) |
+| `About.strings` (About & Related Initiatives) | 16 | [About.strings](../../../../QTatar/Demo/Demo/Utilities/Localization/uk.lproj/About.strings) |
+| `Settings.bundle/Root.strings` (iOS System Settings) | 13 | [Root.strings](../../../../QTatar/Demo/Demo/Settings.bundle/uk.lproj/Root.strings) |
+| `KeyboardKit/Localizable.strings` (Return & Mode Keys) | 17 | [Localizable.strings](../../../../QTatar/Sources/KeyboardKit/Resources/uk.lproj/Localizable.strings) |
+| `Inline Swift UI` (`HomeView.swift` & `SpaceBarLabel.swift`) | 13 | [HomeView.swift](../../../../QTatar/Demo/Demo/Views/HomeView.swift) / [SpaceBarLabel.swift](../../../../QTatar/Demo/Keyboard/SpaceBarLabel.swift) |
+| `DailyPhrases.strings` (`#1`–`#85` Proverbs, Quotes & Greetings) | 85 | [DailyPhrases.strings](../../../../QTatar/Demo/Demo/Utilities/Localization/uk.lproj/DailyPhrases.strings) |
+| `AppStoreMetadata` (v3.1 Storefront & Release Notes) | 6 | [LOCALIZATIONS_V31.md](../../../../docs/appstore/LOCALIZATIONS_V31.md) / [WHATS_NEW_V31.md](../../../../docs/appstore/WHATS_NEW_V31.md) |
 | **TOTAL LOCALIZED ENTRIES** | **288** | Complete 3-language coverage (`crh`, `uk`, `en`) |
 
 ## Interface.strings (110 entries)
