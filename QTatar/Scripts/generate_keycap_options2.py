@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Round 2 (owner: exact key copy, no shadows, visible translucency): key proportion 1.15:1 and corner radius 0.155*height measured on the iPad screenshot;
 glass keyboard layer (alpha .80) and key (alpha .86) over a brand backdrop so the backdrop shows through."""
-import os, math, importlib.util
+import os, math, tempfile, importlib.util
 from PIL import Image, ImageDraw, ImageFilter
 here = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("g1", os.path.join(here, "generate_keycap_options.py")); g1 = importlib.util.module_from_spec(spec); spec.loader.exec_module(g1)
@@ -37,4 +37,4 @@ if __name__ == "__main__":
             im = icon(dark, kind); im.save(os.path.join(OUT, f"{kind}_{'dark' if dark else 'light'}.png"))
             m = Image.new("L", (1320, 1320), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, 1319, 1319], radius=295, fill=255); m = m.resize((320, 320), Image.LANCZOS)
             sheet.paste(im.resize((320, 320), Image.LANCZOS), (10 + col * 330, 10 + row * 330), m)
-    p = "/Users/love/.gemini/antigravity/brain/6fb577f9-f37c-44ef-895b-88b40d9c7eb3/icon_keycap_options2.jpg"; sheet.save(p, quality=88); print("OK", p, "key", KW, KH, KR)
+    p = os.path.join(tempfile.gettempdir(), "icon_keycap_options2.jpg"); sheet.save(p, quality=88); print("OK", p, "key", KW, KH, KR)
